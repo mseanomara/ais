@@ -1,0 +1,117 @@
+cabal-version: 3.0
+name:          ais
+version:       0.1.0.0
+license:
+author:        Sean O'Mara
+maintainer:    mseanomara@gmail.com
+build-type:    Simple
+
+common exeopts
+  ghc-options: -threaded -rtsopts -with-rtsopts=-N
+
+common langopts
+  ghc-options:        -Wall -Werror
+  build-depends:      base
+  default-language:   GHC2024
+  default-extensions:
+    DuplicateRecordFields
+    NoFieldSelectors
+    OverloadedRecordDot
+    OverloadedStrings
+    RecordWildCards
+    StrictData
+
+library
+  import:          langopts
+  exposed-modules:
+    AIS
+    AIS.Bits
+    AIS.Decode
+    AIS.Field
+    AIS.Field.CommState
+    AIS.Field.Dimensions
+    AIS.Field.EPFD
+    AIS.Field.LatLon
+    AIS.Field.MMSI
+    AIS.Field.ShipType
+    AIS.Field.TimeStamp
+    AIS.Message
+    AIS.Message.Acknowledge
+    AIS.Message.ATON
+    AIS.Message.BaseStation
+    AIS.Message.Binary
+    AIS.Message.DGNSS
+    AIS.Message.Management
+    AIS.Message.Position
+    AIS.Message.Safety
+    AIS.Message.Static
+    AIS.NMEA
+    AIS.Pretty
+    AIS.Source
+    AIS.Source.Handle
+    AIS.Source.UDP
+    AIS.Stream
+    AIS.Track
+    AIS.Track.Craft
+    AIS.Track.Kind
+    AIS.Track.Name
+    AIS.Track.Summary
+    AIS.Track.Vessel
+
+  hs-source-dirs:  lib
+  build-depends:
+    , bytestring
+    , containers
+    , geo
+    , megaparsec
+    , network
+    , prettyprinter
+    , text
+    , time
+
+-- Vectors and helpers for the tests of this package and of those built on it
+library ais-test
+  import:          langopts
+  visibility:      public
+  exposed-modules:
+    AIS.Test.Support
+    AIS.Test.Vectors
+
+  hs-source-dirs:  support
+  build-depends:
+    , ais
+    , bytestring
+    , geo
+    , tasty-hunit
+
+test-suite test
+  import:         langopts, exeopts
+  type:           exitcode-stdio-1.0
+  main-is:        Main.hs
+  other-modules:
+    Test.AIS
+    Test.AIS.Bits
+    Test.AIS.Decode
+    Test.AIS.Field
+    Test.AIS.Field.LatLon
+    Test.AIS.Field.ShipType
+    Test.AIS.Message
+    Test.AIS.Message.ATON
+    Test.AIS.Message.BaseStation
+    Test.AIS.Message.Binary
+    Test.AIS.Message.Position
+    Test.AIS.Message.Static
+    Test.AIS.NMEA
+    Test.AIS.Track
+    Test.AIS.Track.Name
+    Test.AIS.Track.Summary
+
+  hs-source-dirs: test
+  build-depends:
+    , ais
+    , ais:ais-test
+    , bytestring
+    , geo
+    , tasty
+    , tasty-hunit
+    , time

@@ -1,0 +1,8 @@
+packages:
+  braille-canvas
+  geo
+  ais
+  ais-tui
+  ais-cli
+
+tests: True

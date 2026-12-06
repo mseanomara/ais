@@ -1,0 +1,42 @@
+cabal-version: 3.0
+name:          braille-canvas
+version:       0.1.0.0
+license:
+author:        Sean O'Mara
+maintainer:    mseanomara@gmail.com
+build-type:    Simple
+
+common exeopts
+  ghc-options: -threaded -rtsopts -with-rtsopts=-N
+
+common langopts
+  ghc-options:        -Wall -Werror
+  build-depends:      base
+  default-language:   GHC2024
+  default-extensions:
+    DuplicateRecordFields
+    NoFieldSelectors
+    OverloadedRecordDot
+    OverloadedStrings
+    RecordWildCards
+    StrictData
+
+library
+  import:          langopts
+  exposed-modules: Braille.Canvas
+  hs-source-dirs:  lib
+  build-depends:   containers
+
+test-suite test
+  import:         langopts, exeopts
+  type:           exitcode-stdio-1.0
+  main-is:        Main.hs
+  other-modules:
+    Test.Braille
+    Test.Braille.Canvas
+
+  hs-source-dirs: test
+  build-depends:
+    , braille-canvas
+    , tasty
+    , tasty-hunit

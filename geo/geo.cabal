@@ -1,0 +1,61 @@
+cabal-version: 3.0
+name:          geo
+version:       0.1.0.0
+license:
+author:        Sean O'Mara
+maintainer:    mseanomara@gmail.com
+build-type:    Simple
+
+common exeopts
+  ghc-options: -threaded -rtsopts -with-rtsopts=-N
+
+common langopts
+  ghc-options:        -Wall -Werror
+  build-depends:      base
+  default-language:   GHC2024
+  default-extensions:
+    DuplicateRecordFields
+    NoFieldSelectors
+    OverloadedRecordDot
+    OverloadedStrings
+    RecordWildCards
+    StrictData
+
+library
+  import:          langopts
+  exposed-modules:
+    Geo
+    Geo.Box
+    Geo.Coast
+    Geo.Coast.GeoJSON
+    Geo.Distance
+    Geo.Earth
+    Geo.LatLon
+    Geo.Parse
+    Geo.Plane
+
+  hs-source-dirs:  lib
+  build-depends:
+    , aeson
+    , containers
+    , megaparsec
+    , prettyprinter
+    , text
+
+test-suite test
+  import:         langopts, exeopts
+  type:           exitcode-stdio-1.0
+  main-is:        Main.hs
+  other-modules:
+    Test.Geo
+    Test.Geo.Coast
+    Test.Geo.Distance
+    Test.Geo.Parse
+    Test.Geo.Plane
+    Test.Geo.Support
+
+  hs-source-dirs: test
+  build-depends:
+    , geo
+    , tasty
+    , tasty-hunit
